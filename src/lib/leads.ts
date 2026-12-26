@@ -74,6 +74,11 @@ export function isSubmittableEmail(value: unknown): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
+/** Whether an address is one the browser tests submit: both domains are reserved (RFC 2606). */
+export function isTestEmail(value: string): boolean {
+  return /@(?:[^@]+\.test|example\.com)$/i.test(value)
+}
+
 export interface DeliveryAttempt {
   channel?: unknown
   status?: unknown
