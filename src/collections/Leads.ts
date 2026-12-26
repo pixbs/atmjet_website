@@ -6,6 +6,7 @@ import {
   deliveryStatus,
   isSubmittableEmail,
   isSubmittablePhone,
+  isTestEmail,
   LEAD_DELIVERY_CHANNELS,
   LEAD_DELIVERY_STATUSES,
   LEAD_FORM_TYPES,
@@ -27,6 +28,9 @@ import {
  */
 const queueTelegramDelivery: CollectionAfterChangeHook = async ({ doc, operation, req }) => {
   if (operation !== 'create') return doc
+
+  // The nightly browser tests submit on production, and their leads are not the client's (#487).
+  if (process.env.VERCEL_ENV === 'production' && isTestEmail(doc.email)) return doc
 
   await req.payload.jobs.queue({ task: 'sendTelegramLead', input: { leadId: doc.id }, req })
 

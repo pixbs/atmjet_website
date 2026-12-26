@@ -120,6 +120,23 @@ describe('queueing', () => {
   })
 })
 
+describe('on production', () => {
+  it('stores the lead of a browser test without queueing a send', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production')
+    const lead = await createLead(registry)
+
+    expect(lead.id).toBeDefined()
+    expect(await jobsFor(lead)).toHaveLength(0)
+  })
+
+  it('queues the send of a visitor', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production')
+    const lead = await createLead(registry, { email: 'visitor@atmjet.invalid' })
+
+    expect(await jobsFor(lead)).toHaveLength(1)
+  })
+})
+
 describe('when Telegram takes the message', () => {
   it('sends it to every chat and records the delivery on the lead', async () => {
     configured()

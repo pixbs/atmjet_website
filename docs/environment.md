@@ -46,13 +46,13 @@ Four of the `S3_*` group — the bucket, the region and the key pair — are rea
 
 These are never put in `.env.example`, because something else provides them.
 
-| Variable                              | Provided by            | Read by                                                                                  |
-| ------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
-| `NODE_ENV`                            | the framework          | `src/payload.config.ts` (Drizzle push only under `next dev`), `scripts/seed/index.ts`    |
-| `VERCEL_ENV`                          | Vercel                 | `scripts/db/run-deploy-migrations.ts` — migrations run on production deployments only    |
-| `CI`                                  | the runner             | `playwright.config.ts`                                                                   |
-| `SEED_ALLOW_PRODUCTION`               | a person, deliberately | `scripts/seed/index.ts` — the override that lets the seed run with `NODE_ENV=production` |
-| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | a developer's machine  | `scripts/baselines/capture-legacy.ts`                                                    |
+| Variable                              | Provided by            | Read by                                                                                                                                                  |
+| ------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                            | the framework          | `src/payload.config.ts` (Drizzle push only under `next dev`), `scripts/seed/index.ts`                                                                    |
+| `VERCEL_ENV`                          | Vercel                 | `scripts/db/run-deploy-migrations.ts` — migrations run on production deployments only; `src/collections/Leads.ts` — test leads are not sent there (#487) |
+| `CI`                                  | the runner             | `playwright.config.ts`                                                                                                                                   |
+| `SEED_ALLOW_PRODUCTION`               | a person, deliberately | `scripts/seed/index.ts` — the override that lets the seed run with `NODE_ENV=production`                                                                 |
+| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | a developer's machine  | `scripts/baselines/capture-legacy.ts`                                                                                                                    |
 
 ## Who sets them, and rotation
 

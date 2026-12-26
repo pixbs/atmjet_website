@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { deliveryStatus, isSubmittableEmail, isSubmittablePhone } from '@/lib/leads'
+import { deliveryStatus, isSubmittableEmail, isSubmittablePhone, isTestEmail } from '@/lib/leads'
 
 /**
  * The rules a lead is held to (issue #68). The field rules reproduce the legacy zod schemas
@@ -30,6 +30,17 @@ describe('isSubmittableEmail', () => {
     expect(isSubmittableEmail('someone at example.test')).toBe(false)
     expect(isSubmittableEmail('')).toBe(false)
     expect(isSubmittableEmail(42)).toBe(false)
+  })
+})
+
+describe('isTestEmail', () => {
+  it('knows the addresses the browser tests submit from those of a visitor', () => {
+    expect(isTestEmail('visitor@example.test')).toBe(true)
+    expect(isTestEmail('Caller@Example.com')).toBe(true)
+    expect(isTestEmail('someone@gmail.com')).toBe(false)
+    expect(isTestEmail('someone@myexample.com')).toBe(false)
+    expect(isTestEmail('someone@example.com.tr')).toBe(false)
+    expect(isTestEmail('example.test@gmail.com')).toBe(false)
   })
 })
 
